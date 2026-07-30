@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kristina Astad — Video Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Noto+Serif:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  /* ============================================================
+     TOKENS — newspaper / artist-chic, monochrome
+     Display: Playfair Display (masthead-weight serif)
+     Body: Noto Serif
+     Utility (labels, nav, captions): Inter
+     ============================================================ */
+  :root{
+    --white: #FFFFFF;
+    --ink: #111111;
+    --grey: #6E6B64;
+    --grey-light: #9C9890;
+    --rule: rgba(17,17,17,0.16);
+    --rule-strong: rgba(17,17,17,0.9);
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Noto Serif', Georgia, serif;
+    --font-utility: 'Inter', Helvetica, Arial, sans-serif;
+
+    --max: 1180px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--white);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  img, video{ max-width:100%; display:block; }
+  a{ color: inherit; }
+
+  .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+
+  .label{
+    font-family: var(--font-utility);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  /* ============================================================
+     MASTHEAD
+     ============================================================ */
+  .masthead{
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .masthead-top{
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+  }
+  .masthead-top .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    height: 34px;
+  }
+  .masthead-top span{ font-family: var(--font-utility); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-light); }
+
+  .masthead-main .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height: 96px;
+  }
+  .wordmark{
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 34px;
+    letter-spacing: -0.01em;
+    text-decoration:none;
+    color: var(--ink);
+  }
+  .nav-links{ display:flex; gap: 30px; list-style:none; margin:0; padding:0; }
+  .nav-links a{
+    font-family: var(--font-utility);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration:none;
+    color: var(--ink);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 3px;
+    transition: border-color .2s ease;
+  }
+  .nav-links a:hover{ border-color: var(--ink); }
+
+  /* ============================================================
+     HERO — reel as the lead photograph
+     ============================================================ */
+  .hero{ padding: 48px 0 0; }
+  .hero-kicker{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom: 22px;
+  }
+  .hero-kicker .label{ margin:0; }
+  .hero-kicker .role{
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--grey);
+  }
+
+  .reel-frame{
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    background: #0C0C0C;
+    aspect-ratio: 16/8.5;
+    position: relative;
+    overflow: hidden;
+  }
+  .reel-frame video{ width:100%; height:100%; object-fit:cover; }
+  .placeholder-video{
+    width:100%; height:100%;
+    display:flex; align-items:center; justify-content:center;
+    flex-direction: column; gap: 16px;
+    color: #ECEAE4;
+  }
+  .play-btn{
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.6);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .play-btn::after{
+    content:'';
+    border-style: solid;
+    border-width: 9px 0 9px 15px;
+    border-color: transparent transparent transparent #ECEAE4;
+    margin-left: 4px;
+  }
+  .placeholder-video small{
+    font-family: var(--font-utility);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 10px;
+    color: #A9A69F;
+  }
+
+  .reel-caption{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 14px 0 60px;
+  }
+  .reel-caption p{
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--grey);
+    margin:0;
+  }
+  .reel-caption .label{ margin:0; }
+
+  /* ============================================================
+     CHAPTERS — editorial credits list, no color blocks
+     ============================================================ */
+  .chapters{ padding: 20px 0 10px; border-top: 1px solid var(--rule-strong); }
+  .section-title{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 26px;
+    margin: 40px 0 8px;
+  }
+  .chapter-row{
+    display:grid;
+    grid-template-columns: 140px 1fr 1.4fr;
+    gap: 24px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .chapter-row:first-of-type{ border-top: 1px solid var(--rule); }
+  .chapter-row .years{
+    font-family: var(--font-utility);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--grey);
+  }
+  .chapter-row h3{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    margin: 0;
+  }
+  .chapter-row h3 em{
+    font-style: italic;
+    font-weight: 500;
+    color: var(--grey);
+    font-size: 15px;
+    display:block;
+    margin-top: 3px;
+  }
+  .chapter-row p{
+    font-size: 15px; line-height: 1.6;
+    margin: 0; color: var(--ink);
+  }
+
+  /* ============================================================
+     ABOUT
+     ============================================================ */
+  .about{ padding: 70px 0; border-top: 1px solid var(--rule-strong); }
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 70px;
+    align-items: start;
+  }
+  .about p.lede{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 25px;
+    line-height: 1.45;
+    margin: 0 0 20px;
+  }
+  .about p.body-text{
+    font-size: 16px; line-height: 1.75; color: var(--grey);
+    max-width: 52ch;
+    margin: 0;
+  }
+  .skills-list, .tools-list{
+    list-style:none; padding:0; margin: 0;
+    font-family: var(--font-body);
+    font-size: 15px;
+  }
+  .skills-list li, .tools-list li{
+    padding: 11px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .about-col + .about-col{ margin-top: 34px; }
+
+  /* ============================================================
+     PHOTO + RESUME — larger portrait, editorial byline
+     ============================================================ */
+  .sign-off{ padding: 60px 0 80px; border-top: 1px solid var(--rule-strong); }
+  .sign-off-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .portrait-frame{
+    aspect-ratio: 4/5;
+    background: #F2F0EB;
+    border: 1px solid var(--rule-strong);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .portrait-frame small{
+    font-family: var(--font-utility);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey-light);
+  }
+  .sign-off-copy p.lede{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-style: normal;
+    font-size: 21px;
+    line-height: 1.55;
+    margin: 0 0 26px;
+    max-width: 46ch;
+  }
+  .resume-link{
+    display:inline-block;
+    font-family: var(--font-utility);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration:none;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 4px;
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  .footer{
+    border-top: 1px solid var(--rule-strong);
+    padding: 50px 0 30px;
+  }
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer h2{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(26px, 3.6vw, 38px);
+    margin: 0;
+  }
+  .footer-email{
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 17px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .footer-links{ display:flex; gap: 24px; list-style:none; padding:0; margin:0; }
+  .footer-links a{
+    font-family: var(--font-utility);
+    font-size: 12px; font-weight:500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration:none;
+    color: var(--grey);
+  }
+  .footer-bottom{
+    display:flex; justify-content:space-between;
+    margin-top: 40px; padding-top: 18px;
+    border-top: 1px solid var(--rule);
+  }
+  .footer-bottom span{
+    font-family: var(--font-utility);
+    font-size: 11px;
+    color: var(--grey-light);
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 860px){
+    .chapter-row{ grid-template-columns: 1fr; gap: 6px; }
+    .about-grid{ grid-template-columns: 1fr; gap: 34px; }
+    .sign-off-grid{ grid-template-columns: 1fr; gap: 30px; }
+    .portrait-frame{ aspect-ratio: 3/4; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-top">
+    <div class="wrap">
+      <span>Est. 2011</span>
+      <span>Portfolio — Vol. I</span>
+    </div>
+  </div>
+  <div class="masthead-main">
+    <div class="wrap">
+      <a href="#" class="wordmark">Kristina Astad</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO — reel loads first ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-kicker">
+      <p class="label">Video Editor · Content Producer</p>
+      <p class="role">Ten years cutting stories worth booking a trip for.</p>
+    </div>
+  </div>
+
+<div class="reel-frame">
+  <video controls playsinline preload="metadata">
+    <source src="video/demo-reel.mp4" type="video/mp4">
+    Your browser does not support HTML video.
+  </video>
+</div>
+
+  <div class="wrap">
+    <div class="reel-caption">
+      <p>Editing reel, 2024</p>
+      <p class="label">Play</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CHAPTERS — editorial credits list ============ -->
+<section class="chapters">
+  <div class="wrap">
+    <h2 class="section-title">Experience</h2>
+
+    <div class="chapter-row">
+      <span class="years">2024 — Present</span>
+      <h3>Alaska Shore Tours<em>Video Editor</em></h3>
+      <p>Produce promotional videos, long-form YouTube content, and Shorts for Alaska tourism brands — writing, editing, and sourcing assets end to end.</p>
+    </div>
+
+    <div class="chapter-row">
+      <span class="years">2023 — Present</span>
+      <h3>Tourbase<em>Video Editor</em></h3>
+      <p>Promotional videos and branded marketing assets for Caribbean tourism destinations, built from sourced footage and motion graphics.</p>
+    </div>
+
+    <div class="chapter-row">
+      <span class="years">2018 — 2021</span>
+      <h3>Geojango, LLC<em>Video Producer &amp; Senior Print Production Manager</em></h3>
+      <p>Produced promotional videos and motion graphics for mapping and technology products; managed print production through final delivery.</p>
+    </div>
+
+    <div class="chapter-row">
+      <span class="years">2012 — 2017</span>
+      <h3>Princess Cruises<em>Senior Video Producer</em></h3>
+      <p>Filmed shore excursions, onboard events, and guest experiences; managed projects from filming through final DVD authoring and distribution.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-col">
+      <p class="label" style="margin-bottom:14px;">Skills</p>
+      <ul class="skills-list">
+        <li>Motion Graphics</li>
+        <li>Color Correction</li>
+        <li>Sound Design</li>
+        <li>Script Writing</li>
+      </ul>
+    </div>
+    <div class="about-col">
+      <p class="label" style="margin-bottom:14px;">Tools</p>
+      <ul class="tools-list">
+        <li>Adobe Premiere Pro</li>
+        <li>After Effects</li>
+        <li>DaVinci Resolve</li>
+        <li>Photoshop</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHOTO + RESUME ============ -->
+<section class="sign-off">
+  <div class="wrap sign-off-grid">
+<div class="portrait-frame">
+  <img src="images/kristina.jpeg" alt="Portrait of Kristina Astad">
+</div>    <div class="sign-off-copy">
+      <p class="lede">Creative video editor and content producer turning raw footage into stories that make people want to book the trip. Ten years across commercial video, YouTube, social, and onboard production — always with an eye for pacing that feels cinematic, never rushed. B.A. Film &amp; Media Arts, Temple University.</p>
+<a
+  href="files/Kristina_Astad_Video_Editor_Resume.pdf"
+  class="resume-link"
+  target="_blank"
+  rel="noopener"
+>
+  View Résumé
+</a>    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER / CONTACT ============ -->
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="footer-row">
+      <h2>Let's cut<br>something good.</h2>
+      <a href="mailto:krisastad@gmail.com" class="footer-email">krisastad@gmail.com</a>
+    </div>
+    <div class="footer-bottom">
+      <ul class="footer-links">
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Vimeo</a></li>
+      </ul>
+      <span>Kristina Astad</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
