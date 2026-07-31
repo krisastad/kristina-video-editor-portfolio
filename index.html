@@ -59,16 +59,6 @@
   .masthead{
     border-bottom: 1px solid var(--rule-strong);
   }
-  .masthead-top{
-    border-top: 1px solid var(--rule-strong);
-    border-bottom: 1px solid var(--rule);
-  }
-  .masthead-top .wrap{
-    display:flex; justify-content:space-between; align-items:center;
-    height: 34px;
-  }
-  .masthead-top span{ font-family: var(--font-utility); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey-light); }
-
   .masthead-main .wrap{
     display:flex; align-items:center; justify-content:space-between;
     height: 96px;
@@ -161,50 +151,231 @@
   }
   .reel-caption .label{ margin:0; }
 
-  /* ============================================================
-     CHAPTERS — editorial credits list, no color blocks
-     ============================================================ */
-  .chapters{ padding: 20px 0 10px; border-top: 1px solid var(--rule-strong); }
-  .section-title{
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 26px;
-    margin: 40px 0 8px;
-  }
-  .chapter-row{
-    display:grid;
-    grid-template-columns: 140px 1fr 1.4fr;
-    gap: 24px;
-    padding: 26px 0;
-    border-bottom: 1px solid var(--rule);
-    align-items: baseline;
-  }
-  .chapter-row:first-of-type{ border-top: 1px solid var(--rule); }
-  .chapter-row .years{
-    font-family: var(--font-utility);
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    color: var(--grey);
-  }
-  .chapter-row h3{
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 20px;
-    margin: 0;
-  }
-  .chapter-row h3 em{
-    font-style: italic;
-    font-weight: 500;
-    color: var(--grey);
-    font-size: 15px;
-    display:block;
-    margin-top: 3px;
-  }
-  .chapter-row p{
-    font-size: 15px; line-height: 1.6;
-    margin: 0; color: var(--ink);
+/* ============================================================
+   SELECTED WORK
+   ============================================================ */
+.selected-work{
+  padding: 70px 0 80px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.work-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap: 30px;
+  margin-bottom: 36px;
+}
+
+.work-heading .section-title{
+  margin: 0;
+}
+
+.work-intro{
+  max-width: 420px;
+  margin: 0;
+  color: var(--grey);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.work-grid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 54px;
+}
+
+.work-card{
+  min-width: 0;
+}
+
+.video-wrapper{
+  position:relative;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+  background:#0c0c0c;
+  border:1px solid var(--rule);
+}
+
+.video-cover{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  padding:0;
+  border:0;
+  cursor:pointer;
+  background:#0c0c0c;
+  overflow:hidden;
+}
+
+.video-cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .45s ease;
+}
+
+.video-cover:hover img{
+  transform:scale(1.025);
+}
+
+.video-cover::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(0,0,0,.34),
+    rgba(0,0,0,0) 55%
+  );
+  pointer-events:none;
+}
+
+.reel-frame{
+    position:relative;
+}
+
+.hero-play{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:92px;
+    height:92px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.85);
+    background:rgba(0,0,0,.28);
+    backdrop-filter:blur(6px);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:
+        transform .25s ease,
+        background .25s ease;
+}
+
+.hero-play:hover{
+    transform:translate(-50%,-50%) scale(1.06);
+    background:rgba(0,0,0,.48);
+}
+
+.hero-play-icon{
+    margin-left:4px;
+    width:0;
+    height:0;
+    border-top:14px solid transparent;
+    border-bottom:14px solid transparent;
+    border-left:22px solid white;
+}
+
+.work-play{
+  position:absolute;
+  top:50%;
+  left:50%;
+  z-index:2;
+  width:62px;
+  height:62px;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:50%;
+  background:rgba(0,0,0,.28);
+  transform:translate(-50%, -50%);
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+.work-play::after{
+  content:'';
+  position:absolute;
+  top:50%;
+  left:53%;
+  transform:translate(-50%, -50%);
+  border-style:solid;
+  border-width:9px 0 9px 15px;
+  border-color:transparent transparent transparent #fff;
+}
+
+.video-cover:hover .work-play{
+  background:rgba(0,0,0,.6);
+  transform:translate(-50%, -50%) scale(1.06);
+}
+
+.video-wrapper iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+.work-meta{
+  padding-top:16px;
+  border-top:1px solid var(--rule-strong);
+  margin-top:12px;
+}
+
+.work-meta-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:20px;
+  margin-bottom:8px;
+}
+
+.work-client{
+  margin:0;
+  font-family:var(--font-utility);
+  font-weight:600;
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--grey);
+}
+
+.work-number{
+  font-family:var(--font-utility);
+  font-size:10px;
+  letter-spacing:.12em;
+  color:var(--grey-light);
+}
+
+.work-title{
+  margin:0 0 8px;
+  font-family:var(--font-display);
+  font-size:22px;
+  line-height:1.2;
+  font-weight:700;
+}
+
+.work-description{
+  margin:0;
+  max-width:52ch;
+  color:var(--grey);
+  font-size:14px;
+  line-height:1.65;
+}
+
+@media (max-width: 760px){
+  .selected-work{
+    padding:55px 0 65px;
   }
 
+  .work-heading{
+    display:block;
+  }
+
+  .work-intro{
+    margin-top:12px;
+    text-align:left;
+  }
+
+  .work-grid{
+    grid-template-columns:1fr;
+    row-gap:44px;
+  }
+}
   /* ============================================================
      ABOUT
      ============================================================ */
@@ -330,7 +501,6 @@
      RESPONSIVE
      ============================================================ */
   @media (max-width: 860px){
-    .chapter-row{ grid-template-columns: 1fr; gap: 6px; }
     .about-grid{ grid-template-columns: 1fr; gap: 34px; }
     .sign-off-grid{ grid-template-columns: 1fr; gap: 30px; }
     .portrait-frame{ aspect-ratio: 3/4; }
@@ -344,20 +514,14 @@
 <body>
 
 <div class="masthead">
-  <div class="masthead-top">
-    <div class="wrap">
-      <span>Est. 2011</span>
-      <span>Portfolio — Vol. I</span>
-    </div>
-  </div>
   <div class="masthead-main">
     <div class="wrap">
       <a href="#" class="wordmark">Kristina Astad</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
+<ul class="nav-links">
+  <li><a href="#work">Work</a></li>
+  <li><a href="#about">About</a></li>
+  <li><a href="#contact">Contact</a></li>
+</ul>    </div>
   </div>
 </div>
 
@@ -371,51 +535,175 @@
   </div>
 
 <div class="reel-frame">
-  <video controls playsinline preload="metadata">
-    <source src="video/demo-reel.mp4" type="video/mp4">
-    Your browser does not support HTML video.
-  </video>
+<video
+  id="demoReel"
+  playsinline
+  preload="metadata"
+  poster="images/demo-reel-cover.png"
+>
+  <source src="video/demo-reel.mp4" type="video/mp4">
+  Your browser does not support HTML video.
+</video>
+<button id="reelPlayButton" class="hero-play" aria-label="Play demo reel">
+  <span class="hero-play-icon"></span>
+</button>
 </div>
 
   <div class="wrap">
     <div class="reel-caption">
-      <p>Editing reel, 2024</p>
-      <p class="label">Play</p>
+      <p>Editing reel, 2026</p>
     </div>
   </div>
 </header>
 
-<!-- ============ CHAPTERS — editorial credits list ============ -->
-<section class="chapters">
+<!-- ============ SELECTED WORK ============ -->
+<section class="selected-work" id="work">
   <div class="wrap">
-    <h2 class="section-title">Experience</h2>
 
-    <div class="chapter-row">
-      <span class="years">2024 — Present</span>
-      <h3>Alaska Shore Tours<em>Video Editor</em></h3>
-      <p>Produce promotional videos, long-form YouTube content, and Shorts for Alaska tourism brands — writing, editing, and sourcing assets end to end.</p>
+    <div class="work-heading">
+      <div>
+        <p class="label" style="margin:0 0 10px;">Portfolio</p>
+        <h2 class="section-title">Selected Work</h2>
+      </div>
+
+      <p class="work-intro">
+        Travel stories, destination guides, branded content, and documentary-style profiles created across tourism and commercial video.
+      </p>
     </div>
 
-    <div class="chapter-row">
-      <span class="years">2023 — Present</span>
-      <h3>Tourbase<em>Video Editor</em></h3>
-      <p>Promotional videos and branded marketing assets for Caribbean tourism destinations, built from sourced footage and motion graphics.</p>
-    </div>
+    <div class="work-grid">
 
-    <div class="chapter-row">
-      <span class="years">2018 — 2021</span>
-      <h3>Geojango, LLC<em>Video Producer &amp; Senior Print Production Manager</em></h3>
-      <p>Produced promotional videos and motion graphics for mapping and technology products; managed print production through final delivery.</p>
-    </div>
+      <!-- Alaska Shore Tours -->
+      <article class="work-card">
+        <div class="video-wrapper">
+          <button
+            class="video-cover"
+            type="button"
+            data-youtube-id="Oat7LKaWlPM"
+            aria-label="Play Inside Passage Weather Guide"
+          >
+            <img
+              src="images/projects/ast-cover.jpg"
+              alt="Inside Passage Weather Guide"
+              loading="lazy"
+            >
+            <span class="work-play" aria-hidden="true"></span>
+          </button>
+        </div>
 
-    <div class="chapter-row">
-      <span class="years">2012 — 2017</span>
-      <h3>Princess Cruises<em>Senior Video Producer</em></h3>
-      <p>Filmed shore excursions, onboard events, and guest experiences; managed projects from filming through final DVD authoring and distribution.</p>
+        <div class="work-meta">
+          <div class="work-meta-top">
+            <p class="work-client">Alaska Shore Tours</p>
+            <span class="work-number">01</span>
+          </div>
+
+          <h3 class="work-title">Inside Passage Weather Guide</h3>
+
+          <p class="work-description">
+            Long-form destination content explaining what Alaska cruise travelers can expect throughout the season.
+          </p>
+        </div>
+      </article>
+
+      <!-- Tourbase -->
+      <article class="work-card">
+        <div class="video-wrapper">
+          <button
+            class="video-cover"
+            type="button"
+            data-youtube-id="DBoMS5reucw"
+            aria-label="Play Discover All the Xcaret Parks in Mexico"
+          >
+            <img
+              src="images/projects/tourbase-cover.jpg"
+              alt="Discover All the Xcaret Parks in Mexico"
+              loading="lazy"
+            >
+            <span class="work-play" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="work-meta">
+          <div class="work-meta-top">
+            <p class="work-client">Tourbase</p>
+            <span class="work-number">02</span>
+          </div>
+
+          <h3 class="work-title">Discover All the Xcaret Parks in Mexico</h3>
+
+          <p class="work-description">
+            A destination guide comparing the Xcaret parks and helping travelers choose the right experience.
+          </p>
+        </div>
+      </article>
+
+      <!-- GeoJango -->
+      <article class="work-card">
+        <div class="video-wrapper">
+          <button
+            class="video-cover"
+            type="button"
+            data-youtube-id="jiryOmfrjx0"
+            aria-label="Play GeoJango Maps: Our Story"
+          >
+            <img
+              src="images/projects/geojango-cover.jpg"
+              alt="GeoJango Maps: Our Story"
+              loading="lazy"
+            >
+            <span class="work-play" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="work-meta">
+          <div class="work-meta-top">
+            <p class="work-client">GeoJango</p>
+            <span class="work-number">03</span>
+          </div>
+
+          <h3 class="work-title">GeoJango Maps: Our Story</h3>
+
+          <p class="work-description">
+            A company story combining founder interviews, product visuals, motion graphics, and branded storytelling.
+          </p>
+        </div>
+      </article>
+
+      <!-- Princess Cruises -->
+      <article class="work-card">
+        <div class="video-wrapper">
+          <button
+            class="video-cover"
+            type="button"
+            data-youtube-id="n_-yYF2rP78"
+            aria-label="Play Sheep Farmer in Akaroa, New Zealand"
+          >
+            <img
+              src="images/projects/princess-cover.jpg"
+              alt="Sheep Farmer in Akaroa, New Zealand"
+              loading="lazy"
+            >
+            <span class="work-play" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="work-meta">
+          <div class="work-meta-top">
+            <p class="work-client">Princess Cruises</p>
+            <span class="work-number">04</span>
+          </div>
+
+          <h3 class="work-title">Sheep Farmer in Akaroa, New Zealand</h3>
+
+          <p class="work-description">
+            A documentary-style destination profile filmed while producing onboard content for Princess Cruises.
+          </p>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
-
 <!-- ============ ABOUT ============ -->
 <section class="about" id="about">
   <div class="wrap about-grid">
@@ -448,7 +736,7 @@
 </div>    <div class="sign-off-copy">
       <p class="lede">Creative video editor and content producer turning raw footage into stories that make people want to book the trip. Ten years across commercial video, YouTube, social, and onboard production — always with an eye for pacing that feels cinematic, never rushed. B.A. Film &amp; Media Arts, Temple University.</p>
 <a
-  href="files/Kristina_Astad_Video_Editor_Resume.pdf"
+  href="files/Kristina_Astad_Video_Editor_Resume_2026.pdf"
   class="resume-link"
   target="_blank"
   rel="noopener"
@@ -462,19 +750,82 @@
 <footer class="footer" id="contact">
   <div class="wrap">
     <div class="footer-row">
-      <h2>Let's cut<br>something good.</h2>
+      <h2>Let's edit<br>something great.</h2>
       <a href="mailto:krisastad@gmail.com" class="footer-email">krisastad@gmail.com</a>
     </div>
     <div class="footer-bottom">
       <ul class="footer-links">
-        <li><a href="#">LinkedIn</a></li>
-        <li><a href="#">Instagram</a></li>
-        <li><a href="#">Vimeo</a></li>
-      </ul>
+<li>
+  <a
+    href="https://www.linkedin.com/in/kristina-astad-77450263"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    LinkedIn
+  </a>
+</li>      </ul>
       <span>Kristina Astad</span>
     </div>
   </div>
 </footer>
 
+<script>
+  document.querySelectorAll('.video-cover').forEach((cover) => {
+    cover.addEventListener('click', () => {
+      const youtubeId = cover.dataset.youtubeId;
+      const wrapper = cover.closest('.video-wrapper');
+
+      if (!youtubeId || !wrapper) {
+        return;
+      }
+
+      const iframe = document.createElement('iframe');
+
+      iframe.src =
+        `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`;
+
+      iframe.title = cover.getAttribute('aria-label') || 'Portfolio video';
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.loading = 'lazy';
+
+      wrapper.replaceChildren(iframe);
+    });
+  });
+</script>
+
+<script>
+
+const reel = document.getElementById("demoReel");
+const playButton = document.getElementById("reelPlayButton");
+
+playButton.addEventListener("click", () => {
+
+    reel.controls = true;
+
+    reel.play();
+
+    playButton.style.display = "none";
+
+});
+
+reel.addEventListener("pause", () => {
+
+    if(reel.currentTime < reel.duration){
+
+        playButton.style.display = "flex";
+
+    }
+
+});
+
+reel.addEventListener("play", () => {
+
+    playButton.style.display = "none";
+
+});
+
+</script>
 </body>
 </html>
