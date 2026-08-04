@@ -310,6 +310,12 @@
   border:0;
 }
 
+.short-video iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
 .work-meta{
   padding-top:16px;
   border-top:1px solid var(--rule-strong);
@@ -375,6 +381,113 @@
     grid-template-columns:1fr;
     row-gap:44px;
   }
+}
+
+/* ============================================================
+   SHORT FORM
+   ============================================================ */
+
+.short-form{
+  padding: 20px 0 80px;
+}
+
+.short-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 340px));
+  gap:42px;
+}
+
+.short-card{
+  width:100%;
+}
+
+.short-video{
+  position:relative;
+  aspect-ratio:9 / 16;
+  overflow:hidden;
+  background:#111;
+  border:1px solid var(--rule);
+}
+
+.short-video .video-cover img{
+  object-fit:cover;
+}
+
+.short-meta{
+  padding-top:16px;
+  margin-top:12px;
+  border-top:1px solid var(--rule-strong);
+}
+
+@media (max-width:760px){
+
+  .short-grid{
+    grid-template-columns:1fr;
+    justify-items:center;
+  }
+
+}
+
+/* ============================================================
+   MOTION GRAPHICS
+   ============================================================ */
+
+.motion{
+    padding:70px 0 80px;
+    border-top:1px solid var(--rule-strong);
+}
+
+.motion-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:30px;
+}
+
+.motion-card{
+    min-width:0;
+}
+
+.motion-frame{
+    aspect-ratio:16/9;
+    overflow:hidden;
+    background:#111;
+    border:1px solid var(--rule);
+}
+
+.motion-frame video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.motion-meta{
+    padding-top:14px;
+    margin-top:12px;
+    border-top:1px solid var(--rule-strong);
+}
+
+.motion-title{
+    margin:0 0 6px;
+    font-family:var(--font-display);
+    font-size:22px;
+}
+
+.motion-category{
+    margin:0;
+    font-family:var(--font-utility);
+    font-size:10px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--grey);
+}
+
+@media(max-width:760px){
+
+    .motion-grid{
+        grid-template-columns:1fr;
+    }
+
 }
   /* ============================================================
      ABOUT
@@ -557,7 +670,8 @@
 </header>
 
 <!-- ============ SELECTED WORK ============ -->
-<section class="selected-work" id="work">
+<!-- ============ LONG FORM ============ -->
+<section class="selected-work" id="long-form">  
   <div class="wrap">
 
     <div class="work-heading">
@@ -704,6 +818,213 @@
     </div>
   </div>
 </section>
+
+<section class="short-form" id="short-form">
+    <div class="wrap">
+
+        <div class="work-heading">
+
+            <div>
+                <p class="label" style="margin:0 0 10px;">Portfolio</p>
+                <h2 class="section-title">Short Form</h2>
+            </div>
+
+            <p class="work-intro">
+                Vertical content created for YouTube Shorts, social campaigns, and paid advertising.
+            </p>
+
+        </div>
+
+        <div class="short-grid">
+
+            <!-- Short 1 -->
+
+            <article class="short-card">
+
+                <div class="short-video">
+
+                    <button
+                        class="video-cover"
+                        type="button"
+                        data-youtube-id="7DNJtazzySI"
+                        aria-label="Play Inside Passage Tours to Book Last Minute"
+                    >
+
+                        <img
+                            src="images/projects/short-form-1.png"
+                            alt="Inside Passage Tours to Book Last Minute"
+                            loading="lazy"
+                        >
+
+                        <span class="work-play"></span>
+
+                    </button>
+
+                </div>
+
+                <div class="short-meta">
+
+                    <div class="work-meta-top">
+                        <p class="work-client">Alaska Shore Tours</p>
+                        <span class="work-number">01</span>
+                    </div>
+
+                    <h3 class="work-title">
+                        Inside Passage Tours to Book Last Minute
+                    </h3>
+
+                    <p class="work-description">
+                        YouTube Short highlighting last-minute Alaska cruise excursions with fast-paced editing and motion graphics.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- Short 2 -->
+
+            <article class="short-card">
+
+                <div class="short-video">
+
+                    <button
+                        class="video-cover"
+                        type="button"
+                        data-youtube-id="_lkd6srZ_3w"
+                        aria-label="Play Baruka Nuts Social Ad"
+                    >
+
+                        <img
+                            src="images/projects/short-form-2.png"
+                            alt="Baruka Nuts Social Ad"
+                            loading="lazy"
+                        >
+
+                        <span class="work-play"></span>
+
+                    </button>
+
+                </div>
+
+                <div class="short-meta">
+
+                    <div class="work-meta-top">
+                        <p class="work-client">Social Advertising</p>
+                        <span class="work-number">02</span>
+                    </div>
+
+                    <h3 class="work-title">
+                        Baruka Nuts Social Ad
+                    </h3>
+
+                    <p class="work-description">
+                        Short-form social advertisement created for paid campaigns with a focus on product storytelling and retention.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="motion" id="motion-graphics">
+    <div class="wrap">
+
+        <div class="work-heading">
+
+            <div>
+                <p class="label" style="margin:0 0 10px;">Portfolio</p>
+                <h2 class="section-title">Motion Graphics</h2>
+            </div>
+
+            <p class="work-intro">
+                Product animations and motion design created for social advertising and branded campaigns.
+            </p>
+
+        </div>
+
+        <div class="motion-grid">
+
+            <article class="motion-card">
+
+                <div class="motion-frame">
+
+                    <video
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        preload="none"
+                    >
+
+                        <source
+                            src="video/motion/mg-juice.mp4"
+                            type="video/mp4"
+                        >
+
+                    </video>
+
+                </div>
+
+                <div class="motion-meta">
+
+                    <h3 class="motion-title">
+                        Juice Product Animation
+                    </h3>
+
+                    <p class="motion-category">
+                        Motion Graphics · After Effects
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="motion-card">
+
+                <div class="motion-frame">
+
+                    <video
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        preload="none"
+                    >
+
+                        <source
+                            src="video/motion/mg-strawberry.mp4"
+                            type="video/mp4"
+                        >
+
+                    </video>
+
+                </div>
+
+                <div class="motion-meta">
+
+                    <h3 class="motion-title">
+                        Strawberry Product Animation
+                    </h3>
+
+                    <p class="motion-category">
+                        Motion Graphics · After Effects
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
 <!-- ============ ABOUT ============ -->
 <section class="about" id="about">
   <div class="wrap about-grid">
@@ -773,9 +1094,12 @@
   document.querySelectorAll('.video-cover').forEach((cover) => {
     cover.addEventListener('click', () => {
       const youtubeId = cover.dataset.youtubeId;
-      const wrapper = cover.closest('.video-wrapper');
 
-      if (!youtubeId || !wrapper) {
+      const playerContainer = cover.closest(
+        '.video-wrapper, .short-video'
+      );
+
+      if (!youtubeId || !playerContainer) {
         return;
       }
 
@@ -784,13 +1108,15 @@
       iframe.src =
         `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`;
 
-      iframe.title = cover.getAttribute('aria-label') || 'Portfolio video';
+      iframe.title =
+        cover.getAttribute('aria-label') || 'Portfolio video';
+
       iframe.allow =
         'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.allowFullscreen = true;
-      iframe.loading = 'lazy';
 
-      wrapper.replaceChildren(iframe);
+      iframe.allowFullscreen = true;
+
+      playerContainer.replaceChildren(iframe);
     });
   });
 </script>
